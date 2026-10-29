@@ -1,15 +1,25 @@
+export interface ServiceCategoryGroup {
+  category: string;
+  items: string[];
+}
+
 export interface Service {
   id: string;
   title: string;
   description: string;
-  features: string[];
-  imageUrl: string;
-  /** If true, image will be on the left and text on the right (Desktop only) */
-  reverseLayout?: boolean;
+  featuresTitle?: string;
+  features?: string[];
+  groups?: ServiceCategoryGroup[];
+  ctaText?: string;
+  ctaHref?: string;
 }
 
 export interface ServicesSectionProps {
-  /** Array of services. If not provided, default mockup data is used. */
+  /** Eyebrow text above section heading */
+  eyebrow?: string;
+  /** Section heading */
+  title?: string;
+  /** Array of services */
   services?: Service[];
   /** Optional custom CSS class */
   className?: string;

@@ -1,12 +1,25 @@
 import React, { useState } from 'react';
 import './Header.css';
-import type { HeaderProps } from './Header.types';
+import type { HeaderProps, NavItem } from './Header.types';
 
-export const Header: React.FC<HeaderProps> = ({ className = '' }) => {
+const DEFAULT_NAV_ITEMS: NavItem[] = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Somos mon', href: '#somos-mon' },
+  { label: 'Contacto', href: '#contacto' },
+];
+
+export const Header: React.FC<HeaderProps> = ({
+  logoSrc = '/images/logo3-marron.svg',
+  logoAlt = 'MON Comunicación',
+  navItems = DEFAULT_NAV_ITEMS,
+  className = '',
+}) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
   const closeMobileMenu = () => {
@@ -17,32 +30,34 @@ export const Header: React.FC<HeaderProps> = ({ className = '' }) => {
     <header className={`header ${className}`.trim()}>
       <div className="header__container">
         {/* Logo */}
-        <a href="/" className="header__logo-link">
+        <a href="#inicio" className="header__logo-link" aria-label="Ir al inicio">
           <img
-            src="/images/logo3-marron.svg"
-            alt="Moncomunica Estudio"
+            src={logoSrc}
+            alt={logoAlt}
             className="header__logo"
           />
         </a>
 
         {/* Navigation */}
-        <nav className={`header__nav ${isMobileMenuOpen ? 'header__nav--open' : ''}`.trim()}>
+        <nav
+          className={`header__nav ${isMobileMenuOpen ? 'header__nav--open' : ''}`.trim()}
+          aria-label="Navegación principal"
+        >
           <ul className="header__nav-list">
-            <li className="header__nav-item">
-              <a href="#inicio" className="header__link" onClick={closeMobileMenu}>Inicio</a>
-            </li>
-            <li className="header__nav-item">
-              <a href="#portfolio" className="header__link" onClick={closeMobileMenu}>Portfolio</a>
-            </li>
-            <li className="header__nav-item">
-              <a href="#servicios" className="header__link" onClick={closeMobileMenu}>Servicios</a>
-            </li>
-            <li className="header__nav-item">
-              <a href="#nosotros" className="header__link" onClick={closeMobileMenu}>Nosotros</a>
-            </li>
-            <li className="header__nav-item">
-              <a href="#contacto" className="header__link" onClick={closeMobileMenu}>Contacto</a>
-            </li>
+            {navItems.map((item, index) => {
+              const isLast = index === navItems.length - 1;
+              return (
+                <li key={item.href} className="header__nav-item">
+                  <a
+                    href={item.href}
+                    className={`header__link ${isLast ? 'header__link--cta' : ''}`.trim()}
+                    onClick={closeMobileMenu}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

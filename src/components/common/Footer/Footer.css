@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Footer Component Styles (Pure CSS, BEM)
+   Footer Component Styles (Opción B: Claro, Suave & Minimalista)
    ========================================================================== */
 
 .footer {
-  background-color: var(--color-text-primary); /* Marrón oscuro como lienzo */
-  color: var(--color-text-inverse); /* Crema */
-  padding: var(--spacing-3xl) 0 var(--spacing-xl) 0;
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-primary);
+  padding: clamp(3.5rem, 6vw, 5rem) 0 var(--spacing-xl) 0;
+  border-top: 1px solid var(--color-border-subtle);
   width: 100%;
 }
 
@@ -13,85 +14,75 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
-  display: flex;
-  flex-direction: column;
 }
 
-/* --- Info Grid --- */
+/* --- 4-Column Grid --- */
 .footer__grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2xl);
-  margin-bottom: var(--spacing-3xl);
-  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .footer__grid {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-2xl);
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 960px) {
   .footer__grid {
-    grid-template-columns: 2fr 1fr 1fr; /* Columna brand más ancha */
-    gap: var(--spacing-3xl);
+    grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
   }
 }
 
-.footer__col {
+/* Column Brand */
+.footer__col--brand {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
 }
 
-@media (min-width: 768px) {
-  .footer__col {
-    align-items: flex-start;
-    text-align: left;
-  }
+.footer__logo-link {
+  display: inline-block;
+  margin-bottom: var(--spacing-md);
+  transition: opacity var(--transition-fast);
 }
 
-/* Brand Column */
-.footer__col--brand {
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .footer__col--brand {
-    align-items: flex-start;
-  }
+.footer__logo-link:hover {
+  opacity: 0.85;
 }
 
 .footer__logo {
-  height: 48px;
+  height: 36px;
   width: auto;
-  margin-bottom: var(--spacing-md);
   object-fit: contain;
 }
 
-.footer__description {
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-base);
-  color: var(--color-text-inverse);
-  opacity: 0.7;
-  margin: 0;
-  max-width: 300px;
-  line-height: 1.6;
+.footer__brand-title {
+  font-family: var(--font-family-heading);
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 2px 0;
 }
 
-/* Lists */
-.footer__col-title {
+.footer__brand-tagline {
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-lg);
+  font-size: 0.925rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Column Titles & Lists */
+.footer__col-title {
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-inverse);
-  margin: 0 0 var(--spacing-md) 0;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  color: var(--color-accent-primary);
+  margin: 0 0 var(--spacing-md) 0;
 }
 
 .footer__list {
@@ -100,14 +91,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .footer__list {
-    align-items: flex-start;
-  }
+  gap: 10px;
 }
 
 .footer__list-item {
@@ -116,35 +100,57 @@
 
 .footer__link {
   font-family: var(--font-family-sans);
-  font-size: var(--font-size-base);
-  color: var(--color-text-inverse);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  opacity: 0.7;
-  transition: opacity var(--transition-fast), color var(--transition-fast);
+  transition: color var(--transition-fast), transform var(--transition-fast);
   display: inline-block;
-  padding: 2px 0;
 }
 
-.footer__link:hover,
-.footer__link:focus {
-  opacity: 1;
-  color: var(--color-text-inverse);
+.footer__link:hover {
+  color: var(--color-accent-primary);
+  transform: translateX(2px);
 }
 
-/* --- Bottom Section: Copyright --- */
+/* --- Bottom Section: Copyright & Credits --- */
 .footer__bottom {
-  border-top: 1px solid color-mix(in srgb, var(--color-bg-primary) 15%, transparent);
-  padding-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid rgba(91, 73, 56, 0.1);
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+@media (min-width: 600px) {
+  .footer__bottom {
+    flex-direction: row;
+    align-items: center;
+  }
 }
 
 .footer__copyright {
   font-family: var(--font-family-sans);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-inverse);
-  opacity: 0.5;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
   margin: 0;
-  text-align: center;
+}
+
+.footer__developer {
+  font-family: var(--font-family-sans);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.footer__dev-link {
+  color: var(--color-accent-primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  transition: color var(--transition-fast);
+}
+
+.footer__dev-link:hover {
+  color: var(--color-text-primary);
 }

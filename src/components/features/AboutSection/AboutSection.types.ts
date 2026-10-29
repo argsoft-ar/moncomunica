@@ -1,14 +1,22 @@
 import type { ReactNode } from 'react';
 
 export interface AboutSectionProps {
-  /** Text for the eyebrow (small uppercase text above the title) */
+  /** Eyebrow text above section heading */
   eyebrow?: string;
-  /** Main title of the section */
+  /** Section heading title (e.g. "SOMOS MON") */
   title?: ReactNode;
-  /** Main description paragraph */
+  /** Section subtitle (e.g. "Ideas, estrategia y diseño.") */
+  subtitle?: string;
+  /** Array of paragraphs from the client specification */
+  paragraphs?: string[];
+  /** Legacy single description fallback */
   description?: string;
-  /** Image URL for the visual column */
+  /** Team image URL */
   imageUrl?: string;
+  /** Image alternative text */
+  imageAlt?: string;
+  /** Optional circular stamp image URL */
+  stampImageUrl?: string;
   /** Optional custom CSS class */
   className?: string;
 }

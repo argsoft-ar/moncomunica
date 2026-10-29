@@ -1,12 +1,59 @@
 /* ==========================================================================
-   Design System - Global Variables & Tokens
+   Design System - Global Variables & Tokens (MON Comunicación)
    ========================================================================== */
 
-/* 1. Font Definitions (Place your .ttf/.woff2 files in public/fonts/) */
+/* --- 1. Font Definitions (Source Serif 4 & DM Sans) --- */
+@font-face {
+  font-family: 'Source Serif';
+  src: url('/fonts/SourceSerif4_18pt-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif';
+  src: url('/fonts/SourceSerif4-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif';
+  src: url('/fonts/SourceSerif4_18pt-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif';
+  src: url('/fonts/SourceSerif4_18pt-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Source Serif';
   src: url('/fonts/SourceSerif4_18pt-Bold.ttf') format('truetype');
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif';
+  src: url('/fonts/SourceSerif4-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans_18pt-Light.ttf') format('truetype');
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
@@ -29,6 +76,14 @@
 
 @font-face {
   font-family: 'DM Sans';
+  src: url('/fonts/DMSans_18pt-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
   src: url('/fonts/DMSans_18pt-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
@@ -37,27 +92,32 @@
 
 :root {
   /* --- Colors --- */
-  --color-bg-primary: #F4F2E8; /* Cream */
-  --color-bg-alt: #EBE8DD; /* Crema ligeramente oscurecido / Beige suave */
-  --color-bg-secondary: #6B8DB1; /* Muted Blue */
-  --color-bg-tertiary: #D98A8B; /* Rose */
+  --color-bg-primary: #F4F2E8; /* Luminous Warm Cream */
+  --color-bg-alt: #EBE8DD;     /* Soft Arena / Warm Beige */
+  --color-bg-surface: #FAF8F2; /* Pure Warm Paper White */
+  --color-bg-secondary: #6B8DB1; /* Muted Dusty Blue */
+  --color-bg-tertiary: #D98A8B;  /* Muted Dusty Rose */
   
-  --color-text-primary: #5B4938; /* Brown */
-  --color-text-secondary: rgba(91, 73, 56, 0.85); /* Brown 85% para mejor contraste */
+  --color-text-primary: #5B4938;   /* Warm Espresso Brown */
+  --color-text-secondary: rgba(91, 73, 56, 0.78); /* Soft editorial secondary brown */
+  --color-text-muted: rgba(91, 73, 56, 0.55);
   --color-text-inverse: #F4F2E8;
   
-  --color-accent-primary: #8D3431; /* Burgundy / Deep Red */
-  --color-accent-secondary: #D98A8B; /* Rose */
+  --color-accent-primary: #8D3431;   /* Warm Burgundy */
+  --color-accent-secondary: #D98A8B; /* Soft Rose */
 
   --color-white: #FFFFFF;
   --color-black: #000000;
+  --color-border-subtle: rgba(91, 73, 56, 0.12);
 
   /* --- Typography --- */
   --font-family-heading: 'Source Serif', serif;
   --font-family-sans: 'DM Sans', sans-serif;
 
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
   --font-size-xs: 0.75rem;    /* 12px */
@@ -71,29 +131,32 @@
   --font-size-5xl: 3.5rem;    /* 56px */
 
   /* --- Spacing --- */
-  --spacing-xs: 0.25rem;  /* 4px */
-  --spacing-sm: 0.5rem;   /* 8px */
-  --spacing-md: 1rem;     /* 16px */
-  --spacing-lg: 1.5rem;   /* 24px */
-  --spacing-xl: 2rem;     /* 32px */
-  --spacing-2xl: 3rem;    /* 48px */
-  --spacing-3xl: 4rem;    /* 64px */
+  --spacing-2xs: 0.125rem; /* 2px */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-4xl: 5.5rem;   /* 88px */
 
   /* --- Borders & Radius --- */
-  --border-radius-sm: 2px;
-  --border-radius-md: 4px;
-  --border-radius-lg: 6px; /* Imágenes */
-  --border-radius-full: 6px; /* Botones ahora comparten curva con imágenes (6px en lugar de 9999px) */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 18px;
+  --border-radius-full: 9999px;
 
-  /* --- Shadows (Tinted with the Brown color) --- */
-  --shadow-sm: 0 1px 2px rgba(91, 73, 56, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(91, 73, 56, 0.1), 0 2px 4px -1px rgba(91, 73, 56, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(91, 73, 56, 0.1), 0 4px 6px -2px rgba(91, 73, 56, 0.05);
+  /* --- Shadows (Tinted Warm Brown) --- */
+  --shadow-sm: 0 2px 6px rgba(91, 73, 56, 0.04);
+  --shadow-md: 0 6px 18px rgba(91, 73, 56, 0.06);
+  --shadow-lg: 0 12px 32px rgba(91, 73, 56, 0.08);
 
   /* --- Transitions --- */
-  --transition-fast: 150ms ease-in-out;
-  --transition-normal: 250ms ease-in-out;
-  --transition-slow: 400ms ease-in-out;
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
 }
 
 /* ==========================================================================
@@ -108,7 +171,7 @@ html {
 }
 
 section[id], footer[id] {
-  scroll-margin-top: 80px; /* Ajuste para el sticky header */
+  scroll-margin-top: 80px; /* Offset for sticky header */
 }
 
 body {
@@ -117,12 +180,12 @@ body {
   font-family: var(--font-family-sans);
   color: var(--color-text-primary);
   background-color: var(--color-bg-primary);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Efecto de grano (Noise) fino para toque editorial */
+/* Ultra-subtle noise for editorial paper texture */
 body::after {
   content: "";
   position: fixed;
@@ -134,22 +197,22 @@ body::after {
   z-index: 9999;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
-  opacity: 0.6;
+  opacity: 0.18;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-family-heading);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin-top: 0;
   margin-bottom: var(--spacing-md);
   line-height: 1.2;
 }
 
-h1 { font-size: var(--font-size-5xl); }
-h2 { font-size: var(--font-size-4xl); }
-h3 { font-size: var(--font-size-3xl); }
-h4 { font-size: var(--font-size-2xl); }
+h1 { font-size: clamp(2.5rem, 5vw, var(--font-size-5xl)); font-weight: var(--font-weight-regular); }
+h2 { font-size: clamp(2rem, 4vw, var(--font-size-4xl)); }
+h3 { font-size: clamp(1.4rem, 2.5vw, var(--font-size-2xl)); }
+h4 { font-size: var(--font-size-xl); }
 
 p {
   margin-top: 0;

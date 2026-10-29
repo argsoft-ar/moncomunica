@@ -7,9 +7,8 @@ interface FloatingWhatsAppProps {
 }
 
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ 
-  // Usa el número del cliente, o uno genérico si no se pasa. El formato debe ser código de país + número, sin + ni espacios. Ej: 5491112345678
-  phoneNumber = '5491112345678', 
-  message = 'Hola! Me gustaría hacer una consulta.' 
+  phoneNumber = '5491167368908', 
+  message = '¡Hola MON Comunicación! Me gustaría hacer una consulta sobre sus servicios.' 
 }) => {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

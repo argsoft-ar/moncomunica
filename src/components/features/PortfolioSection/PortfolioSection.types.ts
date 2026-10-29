@@ -6,7 +6,11 @@ export interface Project {
 }
 
 export interface PortfolioSectionProps {
-  /** Array of projects to display in the masonry grid */
+  /** Optional eyebrow text */
+  eyebrow?: string;
+  /** Section heading title (defaults to "Proyectos") */
+  title?: string;
+  /** Array of projects to display */
   projects: Project[];
   /** Optional custom CSS class */
   className?: string;

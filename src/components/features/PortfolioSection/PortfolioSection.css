@@ -1,10 +1,10 @@
 /* ==========================================================================
-   PortfolioSection Component Styles (Pure CSS, BEM Methodology)
+   PortfolioSection Component Styles (Minimalist Editorial Grid)
    ========================================================================== */
 
 .portfolio {
   background-color: var(--color-bg-alt);
-  padding: var(--spacing-3xl) 0;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
   width: 100%;
 }
 
@@ -16,147 +16,109 @@
 
 .portfolio__header {
   text-align: left;
-  margin-bottom: var(--spacing-3xl);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.portfolio__eyebrow {
+  display: block;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+  margin-bottom: var(--spacing-xs);
 }
 
 .portfolio__title {
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-2xl); /* Ajustado para móvil */
-  font-weight: var(--font-weight-bold);
+  font-size: clamp(2rem, 4vw, var(--font-size-4xl));
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin: 0;
+  letter-spacing: -0.5px;
 }
 
-@media (min-width: 768px) {
-  .portfolio__title {
-    font-size: var(--font-size-4xl);
-  }
-}
-
-/* --- Masonry Grid --- */
+/* --- 3-Column Uniform Grid --- */
 .portfolio__grid {
-  column-count: 1;
-  column-gap: var(--spacing-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .portfolio__grid {
-    column-count: 2;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 992px) {
   .portfolio__grid {
-    column-count: 3;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* --- Project Item --- */
+/* --- Project Card --- */
 .portfolio__item {
-  break-inside: avoid; /* Prevents an item from breaking across columns */
-  margin-bottom: var(--spacing-lg); /* Creates the vertical gap */
+  width: 100%;
 }
 
-.portfolio__image-wrapper {
+.portfolio__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  transition: transform var(--transition-normal);
+}
+
+.portfolio__image-wrap {
   position: relative;
+  border-radius: var(--border-radius-lg);
   overflow: hidden;
-  border-radius: var(--border-radius-sm);
-  background-color: color-mix(in srgb, var(--color-bg-primary) 10%, black); /* placeholder color before image loads */
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-subtle);
+  aspect-ratio: 4 / 5;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .portfolio__image {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  transition: transform var(--transition-slow);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 300ms ease-out;
 }
 
-/* --- Overlay --- */
-.portfolio__overlay {
+.portfolio__card:hover .portfolio__image {
+  transform: scale(1.03) translateZ(0);
+}
+
+/* Info Beneath Image */
+.portfolio__info {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: var(--spacing-md);
+  gap: 2px;
+  padding: 2px 4px;
 }
 
-.portfolio__project-title {
+.portfolio__item-title {
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-inverse);
-  margin: 0 0 var(--spacing-xs) 0;
-}
-
-.portfolio__project-category {
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-inverse);
-  opacity: 0.9;
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
   margin: 0;
+  line-height: 1.25;
 }
 
-/* --- Mobile vs Desktop Overlay Behavior --- */
-
-/* Mobile: Text is always visible at the bottom of the image using a gradient for readability */
-@media (max-width: 767px) {
-  .portfolio__overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: linear-gradient(to top, color-mix(in srgb, var(--color-accent-primary) 95%, transparent), transparent);
-    justify-content: flex-end;
-    padding-top: var(--spacing-3xl); 
-    padding-bottom: var(--spacing-lg);
-  }
-  
-  .portfolio__project-title {
-    font-size: var(--font-size-xl);
-  }
-}
-
-/* Tablet & Desktop: True Fade-in Hover Overlay Effect */
-@media (min-width: 768px) {
-  .portfolio__overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    
-    /* Using color-mix for the 85% opacity of the accent color */
-    background-color: var(--color-accent-primary); /* fallback */
-    background-color: color-mix(in srgb, var(--color-accent-primary) 85%, transparent);
-    
-    opacity: 0;
-    transition: opacity var(--transition-slow);
-  }
-
-  .portfolio__project-title {
-    font-size: var(--font-size-xl);
-    transform: translateY(15px);
-    transition: transform var(--transition-slow);
-  }
-
-  .portfolio__project-category {
-    transform: translateY(15px);
-    transition: transform var(--transition-slow);
-  }
-
-  /* Hover States */
-  .portfolio__image-wrapper:hover .portfolio__image {
-    transform: scale(1.03);
-  }
-
-  .portfolio__image-wrapper:hover .portfolio__overlay {
-    opacity: 1;
-  }
-
-  /* Slide up the text slightly on hover for a premium effect */
-  .portfolio__image-wrapper:hover .portfolio__project-title,
-  .portfolio__image-wrapper:hover .portfolio__project-category {
-    transform: translateY(0);
-  }
+.portfolio__item-category {
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+  font-weight: var(--font-weight-medium);
 }

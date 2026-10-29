@@ -1,78 +1,191 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './ServicesSection.css';
-import type { ServicesSectionProps } from './ServicesSection.types';
+import type { ServicesSectionProps, Service } from './ServicesSection.types';
 
-const DEFAULT_SERVICES = [
-  {
-    id: '1',
-    title: 'Identidad y Branding',
-    description: 'Creamos sistemas visuales memorables que conectan con tu audiencia y transmiten la esencia real de tu marca en cada punto de contacto.',
-    features: [
-      'Diseño de Logotipo',
-      'Manuales de Marca',
-      'Papelería Corporativa',
-      'Dirección de Arte'
-    ],
-    imageUrl: 'https://placehold.co/800x800/D98A8B/5B4938?text=Branding', // Placeholder usando color terciario
-    reverseLayout: false,
-  },
-  {
-    id: '2',
-    title: 'Contenido para Redes',
-    description: 'Estrategias de comunicación digital orientadas a construir comunidad y aumentar la visibilidad de tu negocio de forma orgánica y auténtica.',
-    features: [
-      'Estrategia de Contenidos',
-      'Diseño de Feed',
-      'Reels y Videos Cortos',
-      'Copywriting Persuasivo'
-    ],
-    imageUrl: 'https://placehold.co/800x800/F4F2E8/5B4938?text=Social+Media', // Placeholder usando color crema
-    reverseLayout: true,
-  }
-];
-
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ 
-  services = DEFAULT_SERVICES, 
-  className = '' 
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  eyebrow = 'PROPUESTA DE VALOR',
+  title = 'Nuestros Servicios',
+  services = [],
+  className = '',
 }) => {
+  const [activeDetailId, setActiveDetailId] = useState<string | null>(null);
+  const trayRef = useRef<HTMLDivElement>(null);
+
+  const toggleDetail = (id: string) => {
+    setActiveDetailId((prev) => (prev === id ? null : id));
+  };
+
+  const closeDetail = () => {
+    setActiveDetailId(null);
+  };
+
+  useEffect(() => {
+    if (activeDetailId && trayRef.current) {
+      const timer = setTimeout(() => {
+        trayRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 60);
+
+      return () => clearTimeout(timer);
+    }
+  }, [activeDetailId]);
+
+  if (services.length === 0) return null;
+
+  const activeService: Service | undefined = services.find((s) => s.id === activeDetailId);
+
   return (
     <section className={`services ${className}`.trim()} id="servicios">
       <div className="services__container">
+        
+        {/* Section General Header */}
         <header className="services__header">
-          <h2 className="services__title">Nuestros Servicios</h2>
+          {eyebrow && <span className="services__eyebrow">{eyebrow}</span>}
+          <h2 className="services__title">{title}</h2>
         </header>
 
-        <div className="services__list-container">
-          {services.map((service) => (
-            <article 
-              key={service.id} 
-              className={`services__row ${service.reverseLayout ? 'services__row--reverse' : ''}`.trim()}
-            >
-              {/* Text Content */}
-              <div className="services__content">
-                <h3 className="services__service-title">{service.title}</h3>
-                <p className="services__service-description">{service.description}</p>
-                <ul className="services__features-list">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="services__feature-item">
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+        {/* 3 Balanced Equal-Height Cards */}
+        <div className="services__cards-grid">
+          {services.map((service, index) => {
+            const formattedNumber = String(index + 1).padStart(2, '0');
+            const isOpen = activeDetailId === service.id;
+
+            return (
+              <article
+                key={service.id}
+                className={`services__card ${isOpen ? 'services__card--active' : ''}`}
+              >
+                <div className="services__card-head">
+                  <span className="services__card-number">{formattedNumber}</span>
+                </div>
+
+                <h3 className="services__card-title">{service.title}</h3>
+                <p className="services__card-desc">{service.description}</p>
+
+                <div className="services__card-actions">
+                  <button
+                    type="button"
+                    className={`services__toggle-btn ${isOpen ? 'services__toggle-btn--open' : ''}`}
+                    onClick={() => toggleDetail(service.id)}
+                    aria-expanded={isOpen}
+                    aria-controls="services-tray"
+                  >
+                    <span>{isOpen ? 'Ocultar qué incluye' : 'Ver qué incluye'}</span>
+                    <span className="services__toggle-icon" aria-hidden="true">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Full-Width Tray for Active Service Detail */}
+        {activeService && (
+          <div
+            id="services-tray"
+            ref={trayRef}
+            className="services__tray"
+            role="region"
+            aria-label={`Detalle de ${activeService.title}`}
+          >
+            {/* Tray Header */}
+            <div className="services__tray-header">
+              <div className="services__tray-title-wrap">
+                <h4 className="services__tray-title">{activeService.title}</h4>
               </div>
 
-              {/* Visual Content */}
-              <div className="services__visual">
-                <img 
-                  src={service.imageUrl} 
-                  alt={service.title} 
-                  className="services__image" 
-                  loading="lazy"
-                />
+              <button
+                type="button"
+                className="services__tray-close"
+                onClick={closeDetail}
+                aria-label="Cerrar detalle"
+              >
+                <span>Cerrar</span>
+                <span aria-hidden="true">✕</span>
+              </button>
+            </div>
+
+            <div className="services__tray-divider" aria-hidden="true" />
+
+            {/* Tray Body Content */}
+            <div className="services__tray-body">
+              {/* Case 1: Editorial Timeline for 4-Step Methodology */}
+              {activeService.groups && activeService.groups.length > 0 ? (
+                <div className="services__timeline-wrap">
+                  <div className="services__tray-section-header">
+                    <span className="services__tray-section-label">
+                      {activeService.featuresTitle || 'Metodología de 4 Etapas:'}
+                    </span>
+                    <span className="services__timeline-caption">
+                      Ciclo estratégico mensual
+                    </span>
+                  </div>
+
+                  <div className="services__timeline">
+                    <div className="services__timeline-track" aria-hidden="true" />
+
+                    {activeService.groups.map((group, gIdx) => {
+                      const stepNum = String(gIdx + 1).padStart(2, '0');
+                      return (
+                        <div key={gIdx} className="services__timeline-step">
+                          <div className="services__timeline-node">
+                            <span className="services__timeline-number">{stepNum}</span>
+                          </div>
+
+                          <div className="services__timeline-content">
+                            <h5 className="services__timeline-step-title">{group.category}</h5>
+                            <ul className="services__timeline-list">
+                              {group.items.map((item, itemIdx) => (
+                                <li key={itemIdx} className="services__timeline-item">
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                /* Case 2: Flat List of Deliverables (Branding / Foto & Video) */
+                activeService.features && activeService.features.length > 0 && (
+                  <div className="services__tray-deliverables">
+                    <span className="services__tray-section-label">
+                      {activeService.featuresTitle || 'Lo que hacemos:'}
+                    </span>
+
+                    <ul className={`services__deliverables-grid ${activeService.features.length <= 4 ? 'services__deliverables-grid--4cols' : 'services__deliverables-grid--6cols'}`}>
+                      {activeService.features.map((feature, fIdx) => (
+                        <li key={fIdx} className="services__deliverable-item">
+                          <span className="services__deliverable-bullet" aria-hidden="true">✦</span>
+                          <span className="services__deliverable-text">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              )}
+            </div>
+
+            {/* Tray Footer with Direct Action */}
+            {activeService.ctaText && (
+              <div className="services__tray-footer">
+                <a
+                  href={activeService.ctaHref || '#contacto'}
+                  className="services__tray-cta"
+                >
+                  <span>{activeService.ctaText}</span>
+                </a>
               </div>
-            </article>
-          ))}
-        </div>
+            )}
+          </div>
+        )}
+
       </div>
     </section>
   );
