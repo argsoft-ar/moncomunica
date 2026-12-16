@@ -4,7 +4,7 @@ import type { AboutSectionProps } from './AboutSection.types';
 
 export const AboutSection: React.FC<AboutSectionProps> = ({
   eyebrow = 'FILOSOFÍA DE TRABAJO',
-  title = 'SOMOS MON',
+  title = 'somos mon',
   subtitle = 'Ideas, estrategia y diseño.',
   paragraphs = [
     'Un estudio de comunicación y diseño formado por mujeres.',

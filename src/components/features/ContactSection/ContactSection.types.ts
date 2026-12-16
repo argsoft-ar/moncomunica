@@ -26,6 +26,8 @@ export interface ContactSectionProps {
   submitButtonText?: string;
   /** Recipient email for mailto fallback */
   recipientEmail?: string;
+  /** Preselected service option value */
+  selectedService?: string;
   /** Optional custom CSS class */
   className?: string;
 }

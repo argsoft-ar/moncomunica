@@ -5,6 +5,7 @@ export interface ServiceCategoryGroup {
 
 export interface Service {
   id: string;
+  serviceKey?: string;
   title: string;
   description: string;
   featuresTitle?: string;
@@ -21,6 +22,8 @@ export interface ServicesSectionProps {
   title?: string;
   /** Array of services */
   services?: Service[];
+  /** Callback when a service CTA is clicked to preselect it in ContactSection */
+  onSelectService?: (serviceKey: string) => void;
   /** Optional custom CSS class */
   className?: string;
 }

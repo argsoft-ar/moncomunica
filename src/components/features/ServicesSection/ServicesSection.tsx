@@ -6,6 +6,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   eyebrow = 'PROPUESTA DE VALOR',
   title = 'Nuestros Servicios',
   services = [],
+  onSelectService,
   className = '',
 }) => {
   const [activeDetailId, setActiveDetailId] = useState<string | null>(null);
@@ -70,7 +71,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     className={`services__toggle-btn ${isOpen ? 'services__toggle-btn--open' : ''}`}
                     onClick={() => toggleDetail(service.id)}
                     aria-expanded={isOpen}
-                    aria-controls="services-tray"
+                    aria-controls={isOpen ? 'services-tray' : undefined}
                   >
                     <span>{isOpen ? 'Ocultar qué incluye' : 'Ver qué incluye'}</span>
                     <span className="services__toggle-icon" aria-hidden="true">
@@ -126,8 +127,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   </div>
 
                   <div className="services__timeline">
-                    <div className="services__timeline-track" aria-hidden="true" />
-
                     {activeService.groups.map((group, gIdx) => {
                       const stepNum = String(gIdx + 1).padStart(2, '0');
                       return (
@@ -178,6 +177,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <a
                   href={activeService.ctaHref || '#contacto'}
                   className="services__tray-cta"
+                  onClick={() => {
+                    if (activeService.serviceKey && onSelectService) {
+                      onSelectService(activeService.serviceKey);
+                    }
+                  }}
                 >
                   <span>{activeService.ctaText}</span>
                 </a>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './ContactSection.css';
 import type { ContactSectionProps, ContactServiceOption, ContactDirectInfo } from './ContactSection.types';
 
@@ -16,6 +16,8 @@ const DEFAULT_DIRECT_INFO: ContactDirectInfo = {
   instagramUrl: 'https://www.instagram.com/moncomunica/',
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const ContactSection: React.FC<ContactSectionProps> = ({
   eyebrow = 'INICIEMOS LA CONVERSACIÓN',
   title = 'Hablemos de tu marca',
@@ -24,49 +26,122 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   serviceOptions = DEFAULT_SERVICE_OPTIONS,
   submitButtonText = 'Enviar consulta',
   recipientEmail = 'moncomunica@gmail.com',
+  selectedService = '',
   className = '',
 }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     brand: '',
-    service: '',
+    service: selectedService,
     project: '',
   });
 
-  const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'submitted'>('idle');
+  const [formError, setFormError] = useState<string>('');
+  const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState<string>('');
+  const [prevSelectedService, setPrevSelectedService] = useState<string>(selectedService);
+  const submitTimerRef = useRef<number | null>(null);
+
+  if (selectedService !== prevSelectedService) {
+    setPrevSelectedService(selectedService);
+    if (selectedService) {
+      setFormData((prev) => ({ ...prev, service: selectedService }));
+      if (formStatus === 'submitted') {
+        setFormStatus('idle');
+      }
+      if (formError) {
+        setFormError('');
+      }
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
+    if (formError) setFormError('');
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleReset = () => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
+    setFormStatus('idle');
+    setFormError('');
+    setWhatsappFallbackUrl('');
+    setFormData({
+      name: '',
+      email: '',
+      brand: '',
+      service: '',
+      project: '',
+    });
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedBrand = formData.brand.trim();
+    const trimmedService = formData.service.trim();
+    const trimmedProject = formData.project.trim();
+
+    if (
+      !trimmedName ||
+      !trimmedEmail ||
+      !EMAIL_REGEX.test(trimmedEmail) ||
+      !trimmedBrand ||
+      !trimmedService ||
+      !trimmedProject
+    ) {
+      setFormError('Por favor completá todos los campos obligatorios con información válida.');
+      return;
+    }
+
+    setFormError('');
     setFormStatus('loading');
 
-    // Simulate async delivery & mailto fallback
-    setTimeout(() => {
-      setFormStatus('success');
-      const subject = encodeURIComponent(`Consulta MON Comunicación - ${formData.brand || formData.name}`);
-      const body = encodeURIComponent(
-        `Nombre: ${formData.name}\nEmail: ${formData.email}\nMarca: ${formData.brand}\nServicio de interés: ${formData.service}\n\nProyecto:\n${formData.project}`
-      );
-      window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+    const selectedOption = serviceOptions.find((opt) => opt.value === trimmedService);
+    const serviceLabel = selectedOption ? selectedOption.label : trimmedService;
 
-      setTimeout(() => {
-        setFormStatus('idle');
-        setFormData({
-          name: '',
-          email: '',
-          brand: '',
-          service: '',
-          project: '',
-        });
-      }, 4000);
-    }, 800);
+    const plainTextMessage =
+      `Hola MON Comunicación! Te envío una consulta:\n` +
+      `Nombre: ${trimmedName}\n` +
+      `Email: ${trimmedEmail}\n` +
+      `Marca: ${trimmedBrand}\n` +
+      `Servicio de interés: ${serviceLabel}\n\n` +
+      `Proyecto:\n${trimmedProject}`;
+
+    const phone = directInfo.whatsappPhone || '5491167368908';
+    const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(plainTextMessage)}`;
+
+    const subject = encodeURIComponent(`Consulta MON Comunicación - ${trimmedBrand || trimmedName}`);
+    const body = encodeURIComponent(
+      `Nombre: ${trimmedName}\nEmail: ${trimmedEmail}\nMarca: ${trimmedBrand}\nServicio de interés: ${serviceLabel}\n\nProyecto:\n${trimmedProject}`
+    );
+    const mailtoUrl = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
+
+    submitTimerRef.current = window.setTimeout(() => {
+      setWhatsappFallbackUrl(waUrl);
+      setFormStatus('submitted');
+      window.location.href = mailtoUrl;
+    }, 400);
   };
 
   return (
@@ -184,12 +259,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   >
                     <option value="" disabled>Selecciona una opción...</option>
                     {serviceOptions.map((opt) => (
-                      <option key={opt.value} value={opt.label}>
+                      <option key={opt.value} value={opt.value}>
                         {opt.label}
                       </option>
                     ))}
                   </select>
-                  <span className="contact__select-arrow" aria-hidden="true">▾</span>
                 </div>
               </div>
 
@@ -212,22 +286,55 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             </div>
 
+            {formError && (
+              <p className="contact__error" role="alert">
+                {formError}
+              </p>
+            )}
+
             {/* Submit Action */}
             <div className="contact__submit-wrap">
               <button
                 type="submit"
-                className={`contact__submit-btn ${formStatus === 'success' ? 'contact__submit-btn--success' : ''}`}
-                disabled={formStatus === 'loading' || formStatus === 'success'}
+                className={`contact__submit-btn ${formStatus === 'submitted' ? 'contact__submit-btn--submitted' : ''}`}
+                disabled={formStatus === 'loading' || formStatus === 'submitted'}
               >
                 <span>
                   {formStatus === 'loading'
-                    ? 'Enviando...'
-                    : formStatus === 'success'
-                    ? '¡Consulta enviada con éxito!'
+                    ? 'Preparando consulta...'
+                    : formStatus === 'submitted'
+                    ? 'Cliente de correo abierto'
                     : submitButtonText}
                 </span>
               </button>
             </div>
+
+            {formStatus === 'submitted' && (
+              <div className="contact__feedback" role="status">
+                <p className="contact__feedback-text">
+                  Intentamos abrir tu cliente de correo con la consulta prearmada. ¿No se abrió?
+                </p>
+                <div className="contact__feedback-actions">
+                  {whatsappFallbackUrl && (
+                    <a
+                      href={whatsappFallbackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact__whatsapp-fallback"
+                    >
+                      Enviar esta consulta por WhatsApp
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className="contact__reset-btn"
+                    onClick={handleReset}
+                  >
+                    Enviar otra consulta
+                  </button>
+                </div>
+              </div>
+            )}
           </form>
         </div>
 

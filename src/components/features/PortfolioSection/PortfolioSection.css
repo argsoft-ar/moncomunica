@@ -67,6 +67,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
   transition: transform var(--transition-normal);
 }
 
@@ -121,4 +127,155 @@
   text-transform: uppercase;
   color: var(--color-accent-primary);
   font-weight: var(--font-weight-medium);
+}
+
+/* --- 6th CTA Card (Behance) --- */
+.portfolio__cta-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  min-height: 260px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--border-radius-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  text-decoration: none;
+  transition: transform var(--transition-normal), border-color var(--transition-fast), box-shadow var(--transition-normal);
+}
+
+@media (min-width: 600px) {
+  .portfolio__cta-card {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.portfolio__cta-card:hover {
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.portfolio__cta-eyebrow {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.portfolio__cta-title {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.portfolio__cta-desc {
+  font-family: var(--font-family-sans);
+  font-size: 0.925rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.portfolio__cta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family-sans);
+  font-size: 0.825rem;
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--transition-fast);
+}
+
+.portfolio__cta-card:hover .portfolio__cta-badge {
+  background-color: var(--color-accent-primary);
+}
+
+/* --- Accessible Lightbox --- */
+.portfolio__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(45, 35, 26, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+}
+
+.portfolio__lightbox-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  background-color: var(--color-bg-surface);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.portfolio__lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-full);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.portfolio__lightbox-close:hover {
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+}
+
+.portfolio__lightbox-media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-bg-primary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.portfolio__lightbox-image {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.portfolio__lightbox-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.portfolio__lightbox-title {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
 }

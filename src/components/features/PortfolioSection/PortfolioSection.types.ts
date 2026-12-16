@@ -12,6 +12,8 @@ export interface PortfolioSectionProps {
   title?: string;
   /** Array of projects to display */
   projects: Project[];
+  /** Behance portfolio URL for the 6th CTA card */
+  behanceUrl?: string;
   /** Optional custom CSS class */
   className?: string;
 }

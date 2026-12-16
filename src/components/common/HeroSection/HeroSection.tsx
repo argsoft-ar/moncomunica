@@ -47,16 +47,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="hero__image"
                 loading="eager"
               />
-              {badgeImageSrc && (
-                <div className="hero__stamp-wrap" aria-hidden="true">
-                  <img
-                    src={badgeImageSrc}
-                    alt=""
-                    className="hero__stamp-img"
-                  />
-                </div>
-              )}
             </div>
+            {badgeImageSrc && (
+              <div className="hero__stamp-wrap" aria-hidden="true">
+                <img
+                  src={badgeImageSrc}
+                  alt=""
+                  className="hero__stamp-img"
+                />
+              </div>
+            )}
           </div>
         )}
 
