@@ -6,7 +6,7 @@ const DEFAULT_NAV_LINKS: FooterLink[] = [
   { label: 'Inicio', url: '#inicio' },
   { label: 'Proyectos', url: '#proyectos' },
   { label: 'Servicios', url: '#servicios' },
-  { label: 'Somos mon', url: '#somos-mon' },
+  { label: 'somos mon', url: '#somos-mon' },
   { label: 'Contacto', url: '#contacto' },
 ];
 

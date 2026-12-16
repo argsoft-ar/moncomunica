@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Header } from './components/common/Header/Header';
 import { HeroSection } from './components/common/HeroSection/HeroSection';
 import { PortfolioSection } from './components/features/PortfolioSection/PortfolioSection';
@@ -9,7 +10,6 @@ import { FloatingWhatsApp } from './components/common/FloatingWhatsApp/FloatingW
 import type { Project } from './components/features/PortfolioSection/PortfolioSection.types';
 import type { Service } from './components/features/ServicesSection/ServicesSection.types';
 import { getCloudinaryUrl } from './utils/cloudinary';
-import './App.css';
 
 // ==========================================
 // 1. DATOS DE HERO (PÁGINA 1 DEL PDF)
@@ -79,6 +79,7 @@ const portfolioProjects: Project[] = [
 const servicesData: Service[] = [
   {
     id: '1',
+    serviceKey: 'identidad',
     title: 'Branding | Diseño gráfico',
     description:
       'Creamos identidades visuales que reflejan la esencia de cada marca y construyen una comunicación coherente.',
@@ -96,6 +97,7 @@ const servicesData: Service[] = [
   },
   {
     id: '2',
+    serviceKey: 'contenido',
     title: 'Producción de fotografía y video',
     description:
       'Creamos contenido visual que muestra la personalidad de tu marca y conecta con tu público.',
@@ -111,6 +113,7 @@ const servicesData: Service[] = [
   },
   {
     id: '3',
+    serviceKey: 'redes',
     title: 'Gestión de redes sociales',
     description:
       'Desarrollamos estrategias de contenido para fortalecer tu marca y conectar con tu comunidad.',
@@ -159,7 +162,7 @@ const servicesData: Service[] = [
 // ==========================================
 const aboutData = {
   eyebrow: 'FILOSOFÍA DE TRABAJO',
-  title: 'SOMOS MON',
+  title: 'somos mon',
   subtitle: 'Ideas, estrategia y diseño.',
   paragraphs: [
     'Un estudio de comunicación y diseño formado por mujeres.',
@@ -213,7 +216,7 @@ const footerData = {
     { label: 'Inicio', url: '#inicio' },
     { label: 'Proyectos', url: '#proyectos' },
     { label: 'Servicios', url: '#servicios' },
-    { label: 'Somos mon', url: '#somos-mon' },
+    { label: 'somos mon', url: '#somos-mon' },
     { label: 'Contacto', url: '#contacto' },
   ],
   socialLinks: [
@@ -227,6 +230,8 @@ const footerData = {
 };
 
 function App() {
+  const [selectedService, setSelectedService] = useState<string>('');
+
   return (
     <>
       <Header />
@@ -247,9 +252,15 @@ function App() {
           badgeImageSrc={heroData.badgeImageSrc}
         />
 
-        <PortfolioSection projects={portfolioProjects} />
+        <PortfolioSection
+          projects={portfolioProjects}
+          behanceUrl="https://www.behance.net/evaami206d1"
+        />
 
-        <ServicesSection services={servicesData} />
+        <ServicesSection
+          services={servicesData}
+          onSelectService={setSelectedService}
+        />
 
         <AboutSection
           eyebrow={aboutData.eyebrow}
@@ -269,6 +280,7 @@ function App() {
           serviceOptions={contactData.serviceOptions}
           submitButtonText={contactData.submitButtonText}
           recipientEmail={contactData.recipientEmail}
+          selectedService={selectedService}
         />
       </main>
 
